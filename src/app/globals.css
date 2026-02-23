@@ -55,3 +55,23 @@ body {
 @utility border-subtle {
   border-color: var(--border-color);
 }
+
+/* QR scan-line animation */
+@keyframes scan-line {
+  0% {
+    top: 4px;
+  }
+  50% {
+    top: calc(100% - 4px);
+  }
+  100% {
+    top: 4px;
+  }
+}
+
+.animate-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  animation: scan-line 2s ease-in-out infinite;
+}

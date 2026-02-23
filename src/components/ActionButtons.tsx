@@ -1,8 +1,11 @@
 "use client";
 
 import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
 
 export default function ActionButtons() {
+  const router = useRouter();
+
   return (
     <div className="px-4 mt-4 flex flex-col gap-3">
       {/* Two buttons side by side */}
@@ -14,8 +17,10 @@ export default function ActionButtons() {
           <Icon icon="solar:plain-2-bold" className="text-lg -rotate-45" />
           Send Payment
         </button>
+
         <button
           id="scan-qr-btn"
+          onClick={() => router.push("/scan")}
           className="flex items-center justify-center gap-2 bg-[#003366] py-[14px] rounded-2xl font-bold text-white text-[13px] hover:bg-[#002b55] transition-all"
         >
           <Icon icon="solar:qr-code-bold" className="text-lg" />
