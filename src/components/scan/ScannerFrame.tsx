@@ -56,8 +56,8 @@ export default function ScannerFrame() {
               setIsScanning(true);
               requestAnimationFrame(tick);
             }
-          } catch (playErr: any) {
-            if (playErr.name === "AbortError") {
+          } catch (playErr: unknown) {
+            if (playErr instanceof Error && playErr.name === "AbortError") {
               console.warn("Scanner: play() request was interrupted.");
             } else {
               throw playErr;
@@ -76,37 +76,32 @@ export default function ScannerFrame() {
 
     const tick = () => {
       if (!isSubscribed) return;
-      if (videoRef.current?.readyState === videoRef.current?.HAVE_ENOUGH_DATA) {
-        const video = videoRef.current;
-        const canvas = canvasRef.current;
-        if (canvas) {
-          const context = canvas.getContext("2d", { willReadFrequently: true });
-          if (context) {
-            canvas.height = video.videoHeight;
-            canvas.width = video.videoWidth;
-            context.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const imageData = context.getImageData(
-              0,
-              0,
-              canvas.width,
-              canvas.height,
-            );
-            const code = jsQR(
-              imageData.data,
-              imageData.width,
-              imageData.height,
-              {
-                inversionAttempts: "dontInvert",
-              },
-            );
 
-            if (code && isSubscribed) {
-              console.log("Found QR code", code.data);
-              // Handle scan result without blocking alert
-              setIsScanning(false);
-              stopCamera();
-              // In a real app, you'd navigate or show a UI result here
-            }
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+
+      if (video && video.readyState === video.HAVE_ENOUGH_DATA && canvas) {
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        if (context) {
+          canvas.height = video.videoHeight;
+          canvas.width = video.videoWidth;
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const imageData = context.getImageData(
+            0,
+            0,
+            canvas.width,
+            canvas.height,
+          );
+          const code = jsQR(imageData.data, imageData.width, imageData.height, {
+            inversionAttempts: "dontInvert",
+          });
+
+          if (code && isSubscribed) {
+            console.log("Found QR code", code.data);
+            // Handle scan result without blocking alert
+            setIsScanning(false);
+            stopCamera();
+            // In a real app, you'd navigate or show a UI result here
           }
         }
       }
