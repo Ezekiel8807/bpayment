@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
+/* Enable class-based dark mode (toggles on `.dark` class on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #0052b4;
+  --color-primary-dark: #004191;
+  --color-secondary: #003366;
+  --color-accent: #e4e9f0;
+
+  /* Backgrounds */
+  --color-bg-light: #f2f4f7;
+  --color-bg-dark: #0f172a;
+
+  /* Cards */
+  --color-card-light: #ffffff;
+  --color-card-dark: #1e293b;
+
+  /* Text */
+  --color-text-light: #1a1c1e;
+  --color-text-dark: #f8fafc;
+  --color-text-muted-light: #64748b;
+  --color-text-muted-dark: #94a3b8;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0f2f5;
+  --foreground: var(--color-text-light);
+  --card-bg: var(--color-card-light);
+  --border-color: #d8dde5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: var(--color-bg-dark);
+  --foreground: var(--color-text-dark);
+  --card-bg: var(--color-card-dark);
+  --border-color: #334155;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Utility classes to bridge standard Tailwind with our theme variables */
+@utility bg-surface {
+  background-color: var(--card-bg);
+}
+
+@utility border-subtle {
+  border-color: var(--border-color);
 }
